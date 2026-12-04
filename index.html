@@ -363,7 +363,11 @@ function render(){
   renderVideos(V);
 
   const errs = D.errors || [], notes = [];
-  if (errs.length) notes.push(`⚠️ При последнем обновлении часть данных не собралась (${errs.length}): ${errs.slice(0,3).map(esc).join('; ')}`);
+  const apifyLim = errs.filter(e => /usage limit|not-enough-usage|platform-feature-disabled/.test(e));
+  const jam = errs.filter(e => /Джем/.test(e));
+  const other = errs.filter(e => !apifyLim.includes(e) && !jam.includes(e));
+  if (apifyLim.length) notes.push(`⚠️ <b>Apify: закончился месячный лимит</b> — ${apifyLim.length} акк. Instagram/TikTok/VK не обновились. Поднимите лимит в Apify (Settings → Billing → Limits), и при следующем сборе всё подтянется.`);
+  if (other.length) notes.push(`⚠️ Не собралось (${other.length}): ${other.slice(0,3).map(e => esc(String(e).split(':').slice(0,2).join(':').slice(0,90))).join('; ')}`);
   notes.push('Просмотры, набранные роликом до первого замера, отнесены ко дню публикации; дальше — по дням по замерам.');
   document.getElementById('warn').innerHTML = notes.map(n => `<div class="warn">${n}</div>`).join('');
   const u = new Date(D.updatedAt);
