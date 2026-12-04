@@ -6,7 +6,7 @@
 <title>Clean Formula · Контент и продажи</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,700;0,800;1,800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Montserrat:ital,wght@0,600;0,700;0,800;1,800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* ====== ЦВЕТА CLEAN FORMULA (с карточки WB: ледяной фон, бирюзовая банка, графитовые заголовки) ====== */
 :root{
@@ -46,14 +46,18 @@ a{color:inherit;text-decoration:none}
 header{position:relative;padding:20px 0 14px;overflow:hidden}
 .frost{position:absolute;inset:-30px -20% auto -20%;height:190px;pointer-events:none;opacity:.8}
 .logo{position:relative;display:flex;align-items:center;gap:12px}
-.mark{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;
-  background:radial-gradient(circle at 32% 28%,#fff 0,#E9F4F7 38%,var(--teal-2) 39%,var(--teal) 100%);
-  box-shadow:0 8px 22px rgba(42,122,144,.28)}
-.mark span{font-family:Montserrat,sans-serif;font-style:italic;font-weight:800;font-size:15px;color:#fff;
-  margin-top:20px;letter-spacing:-.02em}
-.word{font-family:Montserrat,sans-serif;font-style:italic;font-weight:800;font-size:31px;line-height:.92;
-  letter-spacing:-.03em;color:var(--navy);text-transform:lowercase}
-.word b{display:block;color:var(--teal)}
+.badge{flex:none;width:66px;height:66px;border-radius:50%;position:relative;overflow:hidden;
+  background:linear-gradient(180deg,#fff 0 58%,#8CC9E3 58% 100%);border:3px solid #fff;
+  box-shadow:0 0 0 2px #2B8FC4,0 8px 20px rgba(30,60,90,.22);display:grid;place-items:center}
+.badge span{font-family:"Baloo 2",sans-serif;font-weight:800;line-height:.78;text-align:center;transform:rotate(-9deg);
+  letter-spacing:-.02em;margin-top:2px}
+.badge span b{display:block;color:#2B8FC4;font-size:17px;-webkit-text-stroke:3px #fff;paint-order:stroke fill}
+.badge span i{display:block;font-style:normal;color:#1E2F4F;font-size:14.5px;-webkit-text-stroke:3px #fff;paint-order:stroke fill}
+.word{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:34px;line-height:.82;letter-spacing:-.02em;
+  transform:rotate(-4deg);transform-origin:left center;margin-left:2px}
+.word b{display:block;color:#2B8FC4}
+.word i{display:block;font-style:normal;color:#1E2F4F}
+:root[data-theme="dark"] .word i{color:#E6F2F5}
 .count{margin-left:auto;text-align:right}
 .count b{display:block;font-family:Montserrat,sans-serif;font-weight:800;font-size:26px;color:var(--deep);line-height:1}
 .count span{font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
@@ -169,8 +173,8 @@ nav button.on{color:var(--teal)}
       <path d="M0 85 C 120 50, 180 130, 280 95 S 370 70, 400 100 L400 0 L0 0Z" fill="#fff" opacity=".28"/>
     </svg>
     <div class="logo">
-      <div class="mark" aria-hidden="true"><span>cf</span></div>
-      <div class="word">clean<b>formula</b></div>
+      <div class="badge" aria-hidden="true"><span><b>clean</b><i>formula</i></span></div>
+      <div class="word"><b>clean</b><i>formula</i></div>
       <div class="count"><b class="num" id="cntN">0</b><span>роликов</span></div>
     </div>
     <div class="chip">Контент-завод · WB и Ozon</div>
