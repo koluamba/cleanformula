@@ -48,7 +48,7 @@ for team in CFG["teams"]:
 
 ERRORS, DEBUG = [], []
 SECRETS = []
-for _k in ("APIFY_TOKEN", "YOUTUBE_API_KEY", "WB_TOKEN"):
+for _k in ("APIFY_TOKEN", "YOUTUBE_API_KEY", "WB_TOKEN", "OZON_API_KEY", "OZON_CLIENT_ID"):
     if os.environ.get(_k):
         os.environ[_k] = os.environ[_k].strip()
         SECRETS.append(os.environ[_k])
@@ -493,6 +493,78 @@ def collect_wb_subs(raw):
     log(f"WB подменные: {len(sd)} дней")
 
 
+# ───────────────────────── Ozon ─────────────────────────
+OZ_METRICS = ["ordered_units", "revenue", "hits_view", "hits_tocart", "session_view",
+              "delivered_units", "returns", "cancellations"]
+
+
+def ozon(path, body):
+    cid = os.environ.get("OZON_CLIENT_ID") or str(CFG.get("ozonClientId") or "")
+    key = os.environ.get("OZON_API_KEY")
+    for attempt in range(3):
+        try:
+            return http("POST", "https://api-seller.ozon.ru" + path, body, retries=1,
+                        headers={"Client-Id": cid, "Api-Key": key})
+        except urllib.error.HTTPError as e:
+            txt = e.read()[:300].decode("utf-8", "replace")
+            if e.code == 429 and attempt < 2:
+                time.sleep(65)
+                continue
+            raise RuntimeError(f"HTTP {e.code} {txt}")
+
+
+def collect_ozon(raw):
+    """Ozon: заказы, выручка, просмотры, корзины по дням и товарам (аналитика продавца) + остатки."""
+    if SNAP < START:
+        return
+    metrics = list(OZ_METRICS)
+    rows, off = [], 0
+    for page in range(20):
+        body = {"date_from": str(START), "date_to": str(SNAP), "metrics": metrics,
+                "dimension": ["day", "sku"], "limit": 1000, "offset": off}
+        try:
+            j = ozon("/v1/analytics/data", body)
+        except RuntimeError as e:
+            if page == 0 and metrics != ["ordered_units", "revenue"] and ("403" in str(e) or "400" in str(e)):
+                DEBUG.append({"ozonMetrics": str(e)[:200]})
+                metrics = ["ordered_units", "revenue"]      # без Premium доступны только базовые метрики
+                time.sleep(65)
+                continue
+            raise
+        data = ((j or {}).get("result") or {}).get("data") or []
+        rows += data
+        if len(data) < 1000:
+            break
+        off += 1000
+        time.sleep(65)
+    days, items = {}, raw.setdefault("ozItems", {})
+    for r in rows:
+        dims = r.get("dimensions") or []
+        if len(dims) < 2:
+            continue
+        day, sku = str(dims[0].get("id"))[:10], str(dims[1].get("id"))
+        items.setdefault(sku, {})["name"] = dims[1].get("name") or items.get(sku, {}).get("name", sku)
+        vals = dict(zip(metrics, r.get("metrics") or []))
+        days.setdefault(day, {})[sku] = [round(vals.get(k) or 0) for k in OZ_METRICS]
+    raw["ozDays"] = days
+    raw["ozMetrics"] = metrics
+    log(f"Ozon: {len(rows)} строк, товаров {len(items)}, метрики: {', '.join(metrics)}")
+    try:
+        time.sleep(5)
+        j = ozon("/v2/analytics/stock_on_warehouses", {"limit": 1000, "offset": 0, "warehouse_type": "ALL"})
+        st = {}
+        for r in ((j or {}).get("result") or {}).get("rows") or []:
+            sku = str(r.get("sku"))
+            st[sku] = st.get(sku, 0) + (r.get("free_to_sell_amount") or 0)
+            if r.get("item_name"):
+                items.setdefault(sku, {})["name"] = items.get(sku, {}).get("name") or r["item_name"]
+            if r.get("item_code"):
+                items.setdefault(sku, {})["code"] = r["item_code"]
+        raw["ozStocks"] = st
+    except Exception as e:
+        DEBUG.append({"ozonStocks": str(e)[:200]})
+
+
 # ───────────────────────── сборка data.json ─────────────────────────
 def round_keep_total(xs):
     out, acc, prev = [], 0.0, 0
@@ -577,12 +649,19 @@ def build(raw):
     for code, ids in vid_codes.items():         # коды из роликов без переходов — тоже показываем
         if code not in codes:
             subs.append(dict(code=code, nm="", nms=[], daily=[[0, 0, 0, 0] for _ in dates], videos=len(ids)))
+    oz_days, oz_items, oz_st = raw.get("ozDays", {}), raw.get("ozItems", {}), raw.get("ozStocks", {})
+    oz = []
+    for sku, it in oz_items.items():
+        daily = [oz_days.get(s, {}).get(sku, [0] * 8) for s in dates]
+        if any(any(x) for x in daily) or oz_st.get(sku):
+            oz.append(dict(sku=sku, name=it.get("name", sku), code=it.get("code", ""), d=daily, stock=oz_st.get(sku)))
+    ozout = dict(items=oz, metrics=raw.get("ozMetrics", []), on=bool(oz_days or oz_items))
     wbout = dict(cards=cards, subs=subs, subsAccess=raw.get("subsAccess", ""),
                  subsDays=len(subs_days), stocksAt=(raw.get("wbStocks") or {}).get("at", ""),
                  funnelMode=raw.get("funnelMode", ""))
     return {"updatedAt": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
             "brand": CFG.get("brand", ""), "startDate": str(START), "dates": dates, "teams": teams,
-            "videos": videos, "wb": wbout, "errors": ERRORS, "debug": DEBUG + WB_LOG[-20:], "raw": raw}
+            "videos": videos, "wb": wbout, "ozon": ozout, "errors": ERRORS, "debug": DEBUG + WB_LOG[-20:], "raw": raw}
 
 
 def main():
@@ -650,6 +729,12 @@ def main():
                 ok_all = False
     else:
         fail("WB", "WB_TOKEN не задан в Secrets")
+    if os.environ.get("OZON_API_KEY"):
+        try:
+            collect_ozon(raw)
+        except Exception as e:
+            fail("Ozon", e)
+            ok_all = False
 
     if social_due and social_got:
         raw["lastSocial"] = str(TODAY)
