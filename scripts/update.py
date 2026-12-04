@@ -360,6 +360,7 @@ def collect_wb_stocks(raw):
         j = wb("POST", "https://seller-analytics-api.wildberries.ru/api/v2/stocks-report/products/products",
                {"currentPeriod": {"start": str(TODAY), "end": str(TODAY)}, "stockType": "",
                 "skipDeletedNm": True, "orderBy": {"field": "stockCount", "mode": "desc"},
+                "availabilityFilters": ["deficient", "actual", "balanced", "nonActual", "nonLiquid", "invalidData"],
                 "limit": 1000, "offset": off})
         d_ = (j or {}).get("data", j) or {}
         items = d_.get("items") or []
