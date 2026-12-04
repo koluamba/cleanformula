@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Clean Formula · Контент и продажи</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,700;0,800;1,800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ====== ЦВЕТА CLEAN FORMULA (с карточки WB: ледяной фон, бирюзовая банка, графитовые заголовки) ====== */
+:root{
+  --teal:#3E93A8;        /* бирюза упаковки */
+  --teal-2:#5FA8AA;
+  --teal-3:#2A7A90;
+  --deep:#264049;        /* заголовки на карточке */
+  --navy:#222A3E;        /* логотип */
+  --blue:#4A7296;
+  --bg:#E3EEF2;          /* морозный фон */
+  --bg-2:#D0E4EC;
+  --card:#FFFFFF;
+  --ink:#1D2F37;
+  --muted:#62808A;
+  --line:#D5E6EC;
+  --soft:#EDF5F8;
+  --up:#178A62; --down:#D9474B; --warn:#C27A12;
+  --inst:#D6336C; --tiktok:#222A3E; --youtube:#E5352B; --vk:#2787F5;
+  --radius:22px;
+}
+:root[data-theme="dark"]{
+  --bg:#0C1A20; --bg-2:#112730; --card:#15303A; --ink:#E6F2F5; --muted:#8FAEB8; --line:#22434F;
+  --soft:#1A3943; --deep:#A9DCE6; --navy:#A9DCE6; --tiktok:#E6F2F5; --blue:#8CB6D8;
+}
+:root[data-theme="dark"] .frost{opacity:.08}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,-apple-system,sans-serif}
+body{min-height:100vh;padding-bottom:calc(84px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,var(--bg-2) 0,var(--bg) 340px)}
+.wrap{max-width:540px;margin:0 auto;padding:0 16px}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+a{color:inherit;text-decoration:none}
+.num{font-variant-numeric:tabular-nums}
+.H{font-family:Montserrat,Manrope,sans-serif}
+
+/* шапка */
+header{position:relative;padding:20px 0 14px;overflow:hidden}
+.frost{position:absolute;inset:-30px -20% auto -20%;height:190px;pointer-events:none;opacity:.8}
+.logo{position:relative;display:flex;align-items:center;gap:12px}
+.mark{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 32% 28%,#fff 0,#E9F4F7 38%,var(--teal-2) 39%,var(--teal) 100%);
+  box-shadow:0 8px 22px rgba(42,122,144,.28)}
+.mark span{font-family:Montserrat,sans-serif;font-style:italic;font-weight:800;font-size:15px;color:#fff;
+  margin-top:20px;letter-spacing:-.02em}
+.word{font-family:Montserrat,sans-serif;font-style:italic;font-weight:800;font-size:31px;line-height:.92;
+  letter-spacing:-.03em;color:var(--navy);text-transform:lowercase}
+.word b{display:block;color:var(--teal)}
+.count{margin-left:auto;text-align:right}
+.count b{display:block;font-family:Montserrat,sans-serif;font-weight:800;font-size:26px;color:var(--deep);line-height:1}
+.count span{font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.chip{position:relative;display:inline-block;margin-top:12px;background:var(--deep);color:#fff;
+  font-weight:800;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:8px 14px;border-radius:12px}
+:root[data-theme="dark"] .chip{background:var(--teal-3)}
+
+/* период */
+.seg{display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border:1px solid var(--line);
+  border-radius:16px;padding:4px;margin:6px 0 14px}
+.seg button{padding:10px 0;border-radius:12px;font-weight:700;font-size:13.5px;color:var(--muted)}
+.seg button.on{background:var(--teal);color:#fff;box-shadow:0 4px 14px rgba(62,147,168,.3)}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.label{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.hero{position:relative;overflow:hidden;color:#fff;border:0;
+  background:linear-gradient(150deg,var(--teal-2) 0%,var(--teal) 50%,var(--teal-3) 100%)}
+.hero.oz{background:linear-gradient(150deg,#2F6FD6 0%,#1F55B8 55%,#173F8C 100%)}
+.hero.navy{background:linear-gradient(150deg,#3A5568 0%,#264049 55%,#222A3E 100%)}
+.hero .label{color:rgba(255,255,255,.82)}
+.hero .big{font-family:Montserrat,sans-serif;font-weight:800;font-size:46px;line-height:1;margin:8px 0 6px;letter-spacing:-.02em}
+.hero .sub{font-size:13px;font-weight:600;opacity:.92}
+.delta{display:inline-block;padding:3px 8px;border-radius:8px;background:rgba(255,255,255,.2);font-weight:800;font-size:12px;margin-left:6px}
+.hero svg{display:block;width:100%;height:96px;margin-top:12px}
+.snow{position:absolute;right:-24px;top:-24px;width:130px;height:130px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,rgba(255,255,255,.38),rgba(255,255,255,0) 62%);pointer-events:none}
+.hero .row{display:flex;gap:18px;margin-top:12px;flex-wrap:wrap}
+.hero .row div{font-size:12px;font-weight:700;opacity:.92}
+.hero .row b{display:block;font-family:Montserrat,sans-serif;font-size:19px;font-weight:800;opacity:1}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.pf .top{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14.5px}
+.dot{width:10px;height:10px;border-radius:50%}
+.pf .v{font-family:Montserrat,sans-serif;font-weight:800;font-size:24px;margin:8px 0}
+.bar{height:7px;border-radius:7px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:7px}
+.pf .s{font-size:12px;color:var(--muted);font-weight:700;margin-top:7px}
+.kpi .v{font-family:Montserrat,sans-serif;font-weight:800;font-size:22px;margin-top:6px;letter-spacing:-.01em}
+.kpi .s{font-size:12px;color:var(--muted);font-weight:700;margin-top:3px}
+.kpi .s b{color:var(--ink)}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.mini .card{padding:12px}
+.mini .v{font-family:Montserrat,sans-serif;font-weight:800;font-size:19px;margin-top:6px}
+.mini .label{font-size:9.5px;letter-spacing:.06em}
+h2{font-family:Montserrat,sans-serif;font-weight:800;font-size:17px;text-transform:uppercase;color:var(--deep);margin:22px 0 10px;letter-spacing:.02em}
+h2 small{display:block;font-family:Manrope,sans-serif;text-transform:none;font-size:12.5px;color:var(--muted);font-weight:600;letter-spacing:0;margin-top:3px}
+.bars{display:flex;align-items:flex-end;gap:2px;height:110px;margin-top:12px}
+.bars i{flex:1;background:var(--teal-2);border-radius:3px 3px 0 0;min-height:2px;position:relative}
+.bars i.last{background:var(--teal-3)}
+.axis{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-weight:700;margin-top:6px}
+
+/* списки */
+.row-it{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line)}
+.row-it:first-child{border-top:0}
+.row-it .m{flex:1;min-width:0}
+.row-it .h{font-weight:800;font-size:14px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.row-it .d{font-size:12px;color:var(--muted);font-weight:600;margin-top:3px;line-height:1.45}
+.row-it .r{text-align:right;flex:none}
+.row-it .r b{font-family:Montserrat,sans-serif;font-weight:800;font-size:16px;display:block}
+.row-it .r span{font-size:11.5px;color:var(--muted);font-weight:700}
+.tag{display:inline-block;font-size:11px;font-weight:800;padding:2px 7px;border-radius:7px;background:var(--soft);color:var(--deep);margin-right:4px}
+.tag.bad{background:rgba(217,71,75,.12);color:var(--down)}
+.tag.ok{background:rgba(23,138,98,.12);color:var(--up)}
+.code{font-family:Montserrat,sans-serif;font-weight:800;font-size:15px;color:var(--teal-3)}
+:root[data-theme="dark"] .code{color:var(--teal-2)}
+
+/* команды */
+.team{margin-bottom:12px}
+.team .head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.team .name{font-family:Montserrat,sans-serif;font-weight:800;font-size:18px;color:var(--deep)}
+.team .tv{font-family:Montserrat,sans-serif;font-weight:800;font-size:18px}
+.team .note{font-size:12.5px;color:var(--muted);margin-top:4px;font-weight:600}
+.team .bar{margin:10px 0 6px}
+.pi{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:11px}
+
+/* ролики */
+.filters{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:8px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.filters button{flex:none;padding:8px 12px;border-radius:11px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:13px;color:var(--muted)}
+.filters button.on{background:var(--deep);border-color:var(--deep);color:#fff}
+:root[data-theme="dark"] .filters button.on{color:#0C1A20}
+.vid{display:flex;gap:12px;align-items:center;padding:12px 14px;margin-bottom:8px}
+.rk{flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-family:Montserrat,sans-serif;font-weight:800;font-size:13px;background:var(--soft);color:var(--deep)}
+.rk.top{background:var(--teal);color:#fff}
+.vid .m{flex:1;min-width:0}
+.vid .t{font-weight:700;font-size:14px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vid .d{font-size:12px;color:var(--muted);font-weight:600;margin-top:3px}
+.vid .v{text-align:right;font-family:Montserrat,sans-serif;font-weight:800;font-size:16px;white-space:nowrap}
+.vid .v span{display:block;font-family:Manrope,sans-serif;font-size:11px;color:var(--muted);font-weight:700}
+.more{display:block;width:100%;padding:12px;border-radius:14px;border:1px dashed var(--line);color:var(--teal);font-weight:800;margin-top:4px}
+
+.empty{text-align:center;padding:36px 16px;color:var(--muted);font-weight:600}
+.empty b{display:block;font-family:Montserrat,sans-serif;font-size:19px;color:var(--deep);margin-bottom:6px}
+.warn{margin-top:10px;font-size:12.5px;color:var(--muted);background:var(--soft);border-radius:12px;padding:10px 12px;font-weight:600;line-height:1.45}
+.upd{font-size:12px;color:var(--muted);text-align:center;margin:20px 0 6px;font-weight:600}
+
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);
+  padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:5}
+nav .in{max-width:540px;width:100%;display:grid;grid-template-columns:repeat(5,1fr)}
+nav button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:800;color:var(--muted);padding:6px 0}
+nav button svg{width:22px;height:22px}
+nav button.on{color:var(--teal)}
+.seg.mk button.on{background:var(--deep)}
+:root[data-theme="dark"] .seg.mk button.on{background:var(--teal-3)}
+.page{display:none}.page.on{display:block}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <svg class="frost" viewBox="0 0 400 190" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 50 C 80 20, 170 95, 260 60 S 370 25, 400 55 L400 0 L0 0Z" fill="#fff" opacity=".6"/>
+      <path d="M0 85 C 120 50, 180 130, 280 95 S 370 70, 400 100 L400 0 L0 0Z" fill="#fff" opacity=".28"/>
+    </svg>
+    <div class="logo">
+      <div class="mark" aria-hidden="true"><span>cf</span></div>
+      <div class="word">clean<b>formula</b></div>
+      <div class="count"><b class="num" id="cntN">0</b><span>роликов</span></div>
+    </div>
+    <div class="chip">Контент-завод · WB и Ozon</div>
+  </header>
+
+  <div class="seg" id="seg">
+    <button data-p="7">7 дней</button><button data-p="30">30 дней</button><button data-p="nov" class="on">Ноябрь</button><button data-p="all">Всё</button>
+  </div>
+
+  <section class="page on" id="pg-o">
+    <div class="card hero">
+      <div class="snow"></div>
+      <div class="label">Просмотры роликов</div>
+      <div class="big num" id="total">—</div>
+      <div class="sub" id="totalSub"></div>
+      <svg id="chart" viewBox="0 0 300 96" preserveAspectRatio="none"></svg>
+    </div>
+    <div class="grid" id="oWb"></div>
+    <h2>Площадки</h2>
+    <div class="grid" id="pfs" style="margin-top:0"></div>
+    <div class="mini" id="mini"></div>
+    <div id="warn"></div>
+  </section>
+
+  <section class="page" id="pg-s">
+    <div class="seg mk" id="mk" style="grid-template-columns:1fr 1fr"><button data-m="wb" class="on">Wildberries</button><button data-m="oz">Ozon</button></div>
+    <div id="mWb">
+    <div class="card hero navy">
+      <div class="snow"></div>
+      <div class="label">Заказы на WB, ₽</div>
+      <div class="big num" id="sTotal">—</div>
+      <div class="sub" id="sSub"></div>
+      <div class="row" id="sRow"></div>
+    </div>
+    <div class="grid" id="sKpi"></div>
+    <div class="card" style="margin-top:10px"><div class="label">Заказы по дням, шт</div><div class="bars" id="sBars"></div><div class="axis" id="sAxis"></div></div>
+    <h2>По карточкам<small>Переходы и корзины — воронка WB, заказы и выкупы — статистика WB</small></h2>
+    <div class="card" id="sCards"></div>
+    </div>
+    <div id="mOz" style="display:none">
+      <div class="card hero oz">
+        <div class="snow"></div>
+        <div class="label">Заказы на Ozon, ₽</div>
+        <div class="big num" id="zTotal">—</div>
+        <div class="sub" id="zSub"></div>
+        <div class="row" id="zRow"></div>
+      </div>
+      <div class="grid" id="zKpi"></div>
+      <div class="card" style="margin-top:10px"><div class="label">Заказы по дням, шт</div><div class="bars" id="zBars"></div><div class="axis" id="zAxis"></div></div>
+      <h2>По товарам<small>Аналитика продавца Ozon</small></h2>
+      <div class="card" id="zList"></div>
+    </div>
+  </section>
+
+  <section class="page" id="pg-w">
+    <div class="card hero">
+      <div class="snow"></div>
+      <div class="label">Переходы по подменным артикулам</div>
+      <div class="big num" id="wTotal">—</div>
+      <div class="sub" id="wSub"></div>
+      <div class="row" id="wRow"></div>
+    </div>
+    <div id="wNote"></div>
+    <h2>Коды WW<small>Переходы, корзины и заказы, пришедшие по коду из ролика</small></h2>
+    <div class="card" id="wList"></div>
+  </section>
+
+  <section class="page" id="pg-t">
+    <h2>Команды и аккаунты</h2>
+    <div id="teams"></div>
+  </section>
+
+  <section class="page" id="pg-v">
+    <h2>Лучшие ролики</h2>
+    <div class="filters" id="fPf"></div>
+    <div class="filters" id="fTm"></div>
+    <div id="vids"></div>
+  </section>
+
+  <div class="upd" id="upd"></div>
+</div>
+
+<nav><div class="in" id="nav">
+  <button data-pg="o" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 20V11M10 20V5M16 20v-7M22 20H2"/></svg>Обзор</button>
+  <button data-pg="s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.5l2.2 11h11L21 7.5H7"/><circle cx="9.5" cy="19.5" r="1.5"/><circle cx="17.5" cy="19.5" r="1.5"/></svg>Продажи</button>
+  <button data-pg="w"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></svg>Подменники</button>
+  <button data-pg="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17.5" cy="9" r="2.6"/><path d="M17 14.6c2.4.2 4 1.8 4.6 4.4"/></svg>Команды</button>
+  <button data-pg="v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg>Ролики</button>
+</div></nav>
+
+<script>
+const tg = window.Telegram && window.Telegram.WebApp;
+if (tg) { try { tg.ready(); tg.expand(); if (tg.colorScheme === 'dark') document.documentElement.dataset.theme = 'dark';
+  tg.setHeaderColor && tg.setHeaderColor(tg.colorScheme === 'dark' ? '#112730' : '#D0E4EC'); } catch (e) {} }
+
+const PF = {instagram:{n:'Instagram',c:'var(--inst)',s:'IG'}, tiktok:{n:'TikTok',c:'var(--tiktok)',s:'TT'},
+            youtube:{n:'YouTube',c:'var(--youtube)',s:'YT'}, vk:{n:'VK',c:'var(--vk)',s:'VK'}};
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => Math.round(n).toLocaleString('ru-RU');
+const short = n => n >= 1e6 ? (n/1e6).toLocaleString('ru-RU',{maximumFractionDigits:1})+' млн'
+                 : n >= 1e4 ? (n/1e3).toLocaleString('ru-RU',{maximumFractionDigits:1})+' тыс' : fmt(n);
+const rub = n => short(n) + ' ₽';
+const pct = (a,b) => b ? (a/b*100).toLocaleString('ru-RU',{maximumFractionDigits:1}) + '%' : '—';
+const ddmm = s => s ? s.slice(8,10)+'.'+s.slice(5,7) : '';
+const sum = a => a.reduce((x,y) => x+y, 0);
+const norm = h => String(h||'').toLowerCase().replace(/^@/,'');
+
+let D = null, P = 'nov', PFF = 'all', TMF = 'all', SHOW = 30;
+
+function range(p){
+  const N = D.dates.length;
+  if (p === 'all') return [0, N];
+  if (p === 'nov') { const a = D.dates.indexOf('2026-11-01'), b = D.dates.indexOf('2026-11-30');
+    return [Math.max(0,a), b >= 0 ? b+1 : N]; }
+  return [Math.max(0, N-(+p)), N];
+}
+function prevRange(p){ if (p === 'all' || p === 'nov') return null; const N = D.dates.length, len = +p, a = N-len; return a-len >= 0 ? [a-len, a] : null; }
+const vv = (v, r) => sum(v.daily.slice(r[0], r[1]));
+const col = (arr, r, k) => sum(arr.slice(r[0], r[1]).map(x => x[k] || 0));
+const deltaHtml = (cur, prev) => { if (!prev) return ''; const ch = (cur-prev)/prev*100;
+  return `<span class="delta">${ch >= 0 ? '▲' : '▼'} ${Math.abs(ch).toLocaleString('ru-RU',{maximumFractionDigits:0})}%</span>`; };
+
+function chart(series){
+  const el = document.getElementById('chart'), W = 300, H = 96, n = series.length;
+  if (n < 2) { el.innerHTML = ''; return; }
+  const max = Math.max(...series, 1);
+  const pts = series.map((y,i) => [i/(n-1)*W, H-6 - y/max*(H-16)]);
+  const line = pts.map((p,i) => (i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+  const last = pts[pts.length-1];
+  el.innerHTML = `<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+    <path d="${line} L${W} ${H} L0 ${H}Z" fill="url(#g)"/>
+    <path d="${line}" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+    <circle cx="${last[0]}" cy="${last[1]}" r="4.5" fill="var(--navy)" stroke="#fff" stroke-width="2"/>`;
+}
+
+function wbTotals(r){
+  const W = D.wb || {cards:[], subs:[]};
+  const t = {open:0, cart:0, ord:0, ordSum:0, oCnt:0, oSum:0, cancel:0, buy:0, buySum:0, pay:0, ret:0, retSum:0};
+  for (const c of W.cards) {
+    t.open += col(c.f, r, 0); t.cart += col(c.f, r, 1); t.ord += col(c.f, r, 2); t.ordSum += col(c.f, r, 3);
+    t.oCnt += col(c.o, r, 0); t.oSum += col(c.o, r, 1); t.cancel += col(c.o, r, 2);
+    t.buy += col(c.s, r, 0); t.buySum += col(c.s, r, 1); t.pay += col(c.s, r, 2); t.ret += col(c.s, r, 3); t.retSum += col(c.s, r, 4);
+  }
+  const s = {open:0, cart:0, ord:0, rev:0};
+  for (const c of W.subs) { s.open += col(c.daily, r, 0); s.cart += col(c.daily, r, 1); s.ord += col(c.daily, r, 2); s.rev += col(c.daily, r, 3); }
+  // заказы: статистика WB (точнее по шт и ₽); если её нет — воронка
+  t.orders = t.oCnt || t.ord; t.ordersSum = t.oSum || t.ordSum;
+  return {t, s};
+}
+
+function render(){
+  const r = range(P), pr = prevRange(P);
+  const from = D.dates[r[0]], to = D.dates[r[1]-1];
+  const V = D.videos.map(v => ({v, views: vv(v, r), prev: pr ? vv(v, pr) : null}));
+  const total = sum(V.map(x => x.views));
+  const inPeriod = V.filter(x => x.v.published >= from && x.v.published <= to);
+  document.getElementById('cntN').textContent = fmt(inPeriod.length);
+  document.getElementById('total').textContent = short(total);
+  document.getElementById('totalSub').innerHTML = `${ddmm(from)}–${ddmm(to)}` + (pr ? deltaHtml(total, sum(V.map(x => x.prev))) : '');
+  const days = D.dates.slice(r[0], r[1]).map((_, i) => sum(D.videos.map(v => v.daily[r[0]+i] || 0)));
+  chart(days);
+
+  const {t, s} = wbTotals(r), prevW = pr ? wbTotals(pr) : null;
+  document.getElementById('oWb').innerHTML = `
+    <div class="card kpi"><div class="label">Заказы WB</div><div class="v num">${rub(t.ordersSum)}</div><div class="s"><b>${fmt(t.orders)}</b> шт · выкупы ${fmt(t.buy)}</div></div>
+    ${D.ozon && D.ozon.on ? `<div class="card kpi"><div class="label">Заказы Ozon</div><div class="v num">${rub(sum(D.ozon.items.map(it => col(it.d, r, 1))))}</div><div class="s"><b>${fmt(sum(D.ozon.items.map(it => col(it.d, r, 0))))}</b> шт</div></div>` : ''}
+    <div class="card kpi"><div class="label">По подменникам</div><div class="v num">${fmt(s.open)}</div><div class="s">переходов · заказов <b>${fmt(s.ord)}</b></div></div>`;
+
+  document.getElementById('pfs').innerHTML = Object.entries(PF).map(([k, p]) => {
+    const mine = V.filter(x => x.v.platform === k), sm = sum(mine.map(x => x.views));
+    const share = total ? sm/total*100 : 0, n = mine.filter(x => inPeriod.includes(x)).length;
+    return `<div class="card pf"><div class="top"><i class="dot" style="background:${p.c}"></i>${p.n}</div>
+      <div class="v num">${short(sm)}</div><div class="bar"><i style="width:${share.toFixed(1)}%;background:${p.c}"></i></div>
+      <div class="s">${share.toLocaleString('ru-RU',{maximumFractionDigits:0})}% · новых роликов ${fmt(n)}</div></div>`;
+  }).join('');
+  const avg = inPeriod.length ? sum(inPeriod.map(x => x.views)) / inPeriod.length : 0;
+  document.getElementById('mini').innerHTML = `
+    <div class="card"><div class="label">Новых роликов</div><div class="v num">${fmt(inPeriod.length)}</div></div>
+    <div class="card"><div class="label">Просм. на ролик</div><div class="v num">${short(avg)}</div></div>
+    <div class="card"><div class="label">Просм. в день</div><div class="v num">${short(days.length ? total/days.length : 0)}</div></div>`;
+
+  renderSales(r, pr, t, prevW);
+  renderOzon(r, pr);
+  renderSubs(r, t, s, V);
+  renderTeams(V, total, inPeriod);
+  renderVideos(V);
+
+  const errs = D.errors || [], notes = [];
+  if (errs.length) notes.push(`⚠️ При последнем обновлении часть данных не собралась (${errs.length}): ${errs.slice(0,3).map(esc).join('; ')}`);
+  notes.push('Просмотры, набранные роликом до первого замера, отнесены ко дню публикации; дальше — по дням по замерам.');
+  document.getElementById('warn').innerHTML = notes.map(n => `<div class="warn">${n}</div>`).join('');
+  const u = new Date(D.updatedAt);
+  document.getElementById('upd').textContent = 'Обновлено ' + u.toLocaleString('ru-RU', {day:'numeric', month:'long', hour:'2-digit', minute:'2-digit'}) + ' · данные по ' + ddmm(D.dates[D.dates.length-1]);
+}
+
+function renderSales(r, pr, t, prevW){
+  const W = D.wb || {cards:[]};
+  document.getElementById('sTotal').textContent = rub(t.ordersSum);
+  document.getElementById('sSub').innerHTML = `${fmt(t.orders)} заказов · ${ddmm(D.dates[r[0]])}–${ddmm(D.dates[r[1]-1])}` + (prevW ? deltaHtml(t.ordersSum, prevW.t.ordersSum) : '');
+  document.getElementById('sRow').innerHTML = `
+    <div><b class="num">${rub(t.buySum)}</b>выкупы · ${fmt(t.buy)} шт</div>
+    <div><b class="num">${rub(t.pay)}</b>к перечислению</div>`;
+  document.getElementById('sKpi').innerHTML = `
+    <div class="card kpi"><div class="label">Переходы в карточки</div><div class="v num">${short(t.open)}</div><div class="s">в корзину <b>${pct(t.cart, t.open)}</b></div></div>
+    <div class="card kpi"><div class="label">Корзины</div><div class="v num">${short(t.cart)}</div><div class="s">в заказ <b>${pct(t.ord, t.cart)}</b></div></div>
+    <div class="card kpi"><div class="label">Средний чек</div><div class="v num">${t.orders ? fmt(t.ordersSum/t.orders) + ' ₽' : '—'}</div><div class="s">отмены <b>${fmt(t.cancel)}</b> шт</div></div>
+    <div class="card kpi"><div class="label">Возвраты</div><div class="v num">${fmt(t.ret)}</div><div class="s">на <b>${rub(t.retSum)}</b></div></div>`;
+  const per = D.dates.slice(r[0], r[1]).map((_, i) => sum(W.cards.map(c => (c.o[r[0]+i]||[0])[0] || (c.f[r[0]+i]||[0,0,0])[2])));
+  const mx = Math.max(...per, 1);
+  document.getElementById('sBars').innerHTML = per.map((v,i) => `<i class="${i===per.length-1?'last':''}" style="height:${(v/mx*100).toFixed(1)}%" title="${ddmm(D.dates[r[0]+i])}: ${v}"></i>`).join('');
+  document.getElementById('sAxis').innerHTML = `<span>${ddmm(D.dates[r[0]])}</span><span>макс. ${fmt(Math.max(...per,0))} в день</span><span>${ddmm(D.dates[r[1]-1])}</span>`;
+  const rows = W.cards.map(c => {
+    const o = col(c.o, r, 0) || col(c.f, r, 2), os = col(c.o, r, 1) || col(c.f, r, 3);
+    return {c, o, os, open: col(c.f, r, 0), cart: col(c.f, r, 1), buy: col(c.s, r, 0)};
+  }).filter(x => x.o || x.open || x.c.stock[0]).sort((a,b) => b.os - a.os || b.open - a.open);
+  document.getElementById('sCards').innerHTML = rows.length ? rows.map(x => {
+    const st = x.c.stock[0], stTag = st > 0 ? `<span class="tag ok">остаток ${fmt(st)}</span>` : `<span class="tag bad">нет в наличии</span>`;
+    return `<div class="row-it"><div class="m"><div class="h">${esc(x.c.title)}</div>
+      <div class="d">арт. ${esc(x.c.nm)}${x.c.vendor ? ' · ' + esc(x.c.vendor) : ''}<br>переходы ${fmt(x.open)} · корзины ${fmt(x.cart)} · выкупы ${fmt(x.buy)}</div>
+      <div class="d">${stTag}</div></div>
+      <div class="r"><b class="num">${rub(x.os)}</b><span>${fmt(x.o)} заказов</span></div></div>`;
+  }).join('') : `<div class="empty">Данных WB пока нет</div>`;
+}
+
+function renderOzon(r, pr){
+  const O = D.ozon || {items:[], on:false};
+  if (!O.on) { document.getElementById('mOz').innerHTML = `<div class="card empty"><b>Ozon ещё не подключён</b>Цифры появятся после первого сбора с ключом Ozon.</div>`; return; }
+  const tot = rr => { const t = [0,0,0,0,0,0,0,0]; for (const it of O.items) for (let k = 0; k < 8; k++) t[k] += col(it.d, rr, k); return t; };
+  const t = tot(r), p = pr ? tot(pr) : null, has = k => (O.metrics||[]).length > 2 || k < 2;
+  document.getElementById('zTotal').textContent = rub(t[1]);
+  document.getElementById('zSub').innerHTML = `${fmt(t[0])} шт заказано · ${ddmm(D.dates[r[0]])}–${ddmm(D.dates[r[1]-1])}` + (p ? deltaHtml(t[1], p[1]) : '');
+  document.getElementById('zRow').innerHTML = has(5) ? `<div><b class="num">${fmt(t[5])}</b>доставлено</div><div><b class="num">${fmt(t[6])}</b>возвраты</div><div><b class="num">${fmt(t[7])}</b>отмены</div>` : '';
+  document.getElementById('zKpi').innerHTML = `
+    <div class="card kpi"><div class="label">Показы карточек</div><div class="v num">${has(2) ? short(t[2]) : '—'}</div><div class="s">сессий <b>${has(4) ? short(t[4]) : '—'}</b></div></div>
+    <div class="card kpi"><div class="label">В корзину</div><div class="v num">${has(3) ? short(t[3]) : '—'}</div><div class="s">средний чек <b>${t[0] ? fmt(t[1]/t[0]) + ' ₽' : '—'}</b></div></div>`;
+  const per = D.dates.slice(r[0], r[1]).map((_, i) => sum(O.items.map(it => (it.d[r[0]+i]||[0])[0])));
+  const mx = Math.max(...per, 1);
+  document.getElementById('zBars').innerHTML = per.map((v,i) => `<i class="${i===per.length-1?'last':''}" style="height:${(v/mx*100).toFixed(1)}%;background:#4A86E0"></i>`).join('');
+  document.getElementById('zAxis').innerHTML = `<span>${ddmm(D.dates[r[0]])}</span><span>макс. ${fmt(Math.max(...per,0))} в день</span><span>${ddmm(D.dates[r[1]-1])}</span>`;
+  const rows = O.items.map(it => ({it, u: col(it.d, r, 0), rv: col(it.d, r, 1), v: col(it.d, r, 2), c: col(it.d, r, 3)}))
+    .filter(x => x.u || x.v || x.it.stock).sort((a,b) => b.rv - a.rv || b.v - a.v);
+  document.getElementById('zList').innerHTML = rows.length ? rows.map(x => {
+    const st = x.it.stock, stTag = st == null ? '' : st > 0 ? `<span class="tag ok">остаток ${fmt(st)}</span>` : `<span class="tag bad">нет в наличии</span>`;
+    return `<div class="row-it"><div class="m"><div class="h">${esc(x.it.name)}</div>
+      <div class="d">SKU ${esc(x.it.sku)}${x.it.code ? ' · ' + esc(x.it.code) : ''}${has(2) ? `<br>показы ${fmt(x.v)} · в корзину ${fmt(x.c)}` : ''}</div>${stTag ? `<div class="d">${stTag}</div>` : ''}</div>
+      <div class="r"><b class="num">${rub(x.rv)}</b><span>${fmt(x.u)} шт</span></div></div>`;
+  }).join('') : `<div class="empty">За этот период продаж на Ozon нет</div>`;
+}
+
+function renderSubs(r, t, s, V){
+  const W = D.wb || {subs:[], cards:[]};
+  const title = nm => { const c = W.cards.find(x => x.nm === nm); return c ? c.title : (nm ? 'арт. ' + nm : 'пока без переходов'); };
+  document.getElementById('wTotal').textContent = fmt(s.open);
+  document.getElementById('wSub').innerHTML = `${ddmm(D.dates[r[0]])}–${ddmm(D.dates[r[1]-1])}`;
+  document.getElementById('wRow').innerHTML = `
+    <div><b class="num">${fmt(s.cart)}</b>в корзину</div>
+    <div><b class="num">${fmt(s.ord)}</b>заказов</div>
+    <div><b class="num">${rub(s.rev)}</b>≈ сумма заказов</div>
+    <div><b class="num">${pct(s.ord, t.orders)}</b>от всех заказов</div>`;
+  let note = '';
+  if (W.subsAccess === 'jam') note = '⚠️ WB не отдаёт статистику подменных артикулов: для этого в кабинете нужна подписка «Джем». Как только она появится, данные подтянутся сами, с 1 ноября.';
+  else if (!W.subsDays) note = 'Данные по подменным артикулам появятся после первого сбора.';
+  document.getElementById('wNote').innerHTML = (note ? `<div class="warn">${note}</div>` : '') +
+    `<div class="warn">Рубли по подменникам — оценка: заказы по коду × средняя цена заказа этой карточки за период.</div>`;
+  const rows = W.subs.map(c => ({c, o: col(c.daily, r, 0), k: col(c.daily, r, 1), n: col(c.daily, r, 2), rv: col(c.daily, r, 3),
+    vids: V.filter(x => (x.v.codes||[]).includes(c.code)) }))
+    .filter(x => x.o || x.n || x.vids.some(y => y.views > 0))
+    .sort((a,b) => b.o - a.o || b.n - a.n);
+  document.getElementById('wList').innerHTML = rows.length ? rows.map(x => {
+    const vv = sum(x.vids.map(y => y.views));
+    return `<div class="row-it"><div class="m"><div class="code">${esc(x.c.code)}</div>
+      <div class="d">${esc(title(x.c.nm))}</div>
+      <div class="d">корзины ${fmt(x.k)} · заказы ${fmt(x.n)} · ≈ ${rub(x.rv)}${x.vids.length ? `<br>в ${fmt(x.vids.length)} роликах · ${short(vv)} просмотров` : ''}</div></div>
+      <div class="r"><b class="num">${fmt(x.o)}</b><span>переходов</span></div></div>`;
+  }).join('') : `<div class="empty">За этот период переходов по кодам нет</div>`;
+}
+
+function renderTeams(V, total, inPeriod){
+  document.getElementById('teams').innerHTML = D.teams.map(tm => {
+    const tv = V.filter(x => x.v.team === tm.name), ts = sum(tv.map(x => x.views));
+    const rows = tm.accounts.map(a => {
+      const av = tv.filter(x => x.v.platform === a.platform && norm(x.v.account) === norm(a.handle));
+      const sm = sum(av.map(x => x.views)), p = PF[a.platform] || {n:a.platform,c:'var(--muted)',s:'?'};
+      const when = a.end ? `до ${ddmm(a.end)}` : `с ${ddmm(a.start)}`;
+      return `<div class="row-it"><div class="pi" style="background:${p.c}">${p.s}</div>
+        <div class="m"><div class="h">${esc(a.handle.startsWith('UC') ? 'YouTube-канал' : a.handle)}</div>
+        <div class="d">${p.n} · ${when} · роликов ${fmt(av.length)}</div></div>
+        <div class="r"><b class="num">${short(sm)}</b><span>просмотров</span></div></div>`;
+    }).join('');
+    const share = total ? ts/total*100 : 0;
+    return `<div class="card team"><div class="head"><div class="name">${esc(tm.name)}</div><div class="tv num">${short(ts)}</div></div>
+      ${tm.note ? `<div class="note">${esc(tm.note)}</div>` : ''}
+      <div class="bar"><i style="width:${share.toFixed(1)}%;background:var(--teal)"></i></div>
+      <div class="note" style="margin:0 0 4px">${share.toLocaleString('ru-RU',{maximumFractionDigits:0})}% всех просмотров</div>
+      ${rows}</div>`;
+  }).join('');
+}
+
+function renderVideos(V){
+  document.getElementById('fPf').innerHTML = [['all','Все площадки'], ...Object.entries(PF).map(([k,p]) => [k,p.n])]
+    .map(([k,n]) => `<button data-f="${k}" class="${PFF===k?'on':''}">${n}</button>`).join('');
+  document.getElementById('fTm').innerHTML = [['all','Все команды'], ...D.teams.map(t => [t.name,t.name])]
+    .map(([k,n]) => `<button data-t="${esc(k)}" class="${TMF===k?'on':''}">${esc(n)}</button>`).join('');
+  const list = V.filter(x => (PFF === 'all' || x.v.platform === PFF) && (TMF === 'all' || x.v.team === TMF) && x.views > 0)
+    .sort((a,b) => b.views - a.views);
+  document.getElementById('vids').innerHTML = list.length ? list.slice(0, SHOW).map((x,i) => {
+    const p = PF[x.v.platform] || {n:x.v.platform};
+    const codes = (x.v.codes||[]).slice(0,3).map(c => `<span class="tag">${esc(c)}</span>`).join('');
+    return `<a class="card vid" href="${esc(x.v.url)}" data-url="${esc(x.v.url)}" target="_blank" rel="noopener">
+      <div class="rk ${i<3?'top':''}">${i+1}</div>
+      <div class="m"><div class="t">${esc(x.v.title)}</div><div class="d">${esc(p.n)} · ${esc(x.v.account.startsWith('UC') ? x.v.team : x.v.account)} · ${ddmm(x.v.published)}</div>${codes ? `<div class="d">${codes}</div>` : ''}</div>
+      <div class="v num">${short(x.views)}<span>просм.</span></div></a>`;
+  }).join('') + (list.length > SHOW ? `<button class="more" id="more">Показать ещё ${Math.min(30, list.length-SHOW)}</button>` : '')
+    : `<div class="empty">За этот период роликов с просмотрами нет</div>`;
+}
+
+document.getElementById('seg').onclick = e => { const b = e.target.closest('button'); if (!b) return;
+  P = b.dataset.p; SHOW = 30; document.querySelectorAll('#seg button').forEach(x => x.classList.toggle('on', x === b)); render(); };
+document.getElementById('mk').onclick = e => { const b = e.target.closest('button'); if (!b) return;
+  document.querySelectorAll('#mk button').forEach(x => x.classList.toggle('on', x === b));
+  document.getElementById('mWb').style.display = b.dataset.m === 'wb' ? '' : 'none';
+  document.getElementById('mOz').style.display = b.dataset.m === 'oz' ? '' : 'none'; };
+document.getElementById('nav').onclick = e => { const b = e.target.closest('button'); if (!b) return;
+  document.querySelectorAll('#nav button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('.page').forEach(x => x.classList.toggle('on', x.id === 'pg-' + b.dataset.pg)); window.scrollTo(0,0); };
+document.getElementById('pg-v').onclick = e => {
+  const f = e.target.closest('[data-f]'), t = e.target.closest('[data-t]');
+  if (f) { PFF = f.dataset.f; SHOW = 30; render(); return; }
+  if (t) { TMF = t.dataset.t; SHOW = 30; render(); return; }
+  if (e.target.id === 'more') { SHOW += 30; render(); return; }
+  const a = e.target.closest('a[data-url]');
+  if (a && tg && tg.openLink) { e.preventDefault(); tg.openLink(a.dataset.url); }
+};
+
+fetch('data.json?' + Date.now()).then(r => { if (!r.ok) throw 0; return r.json(); }).then(j => {
+  if (!j.dates || !j.dates.length) throw 0;
+  D = j; render();
+}).catch(() => {
+  document.getElementById('pg-o').innerHTML = `<div class="card empty"><b>Скоро здесь будут цифры</b>Первые данные появятся после первого сбора.</div>`;
+});
+</script>
+</body>
+</html>
