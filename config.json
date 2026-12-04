@@ -1,0 +1,218 @@
+{
+  "brand": "Clean Formula",
+  "startDate": "2026-11-01",
+  "dailyWindowDays": 14,
+  "fullRefreshDays": 7,
+  "socialEveryDays": 2,
+  "teams": [
+    {
+      "name": "uborkadoma5",
+      "accounts": [
+        {
+          "platform": "instagram",
+          "handle": "uborkadoma55"
+        },
+        {
+          "platform": "tiktok",
+          "handle": "uborkadoma5"
+        },
+        {
+          "platform": "youtube",
+          "handle": "@uborkadoma5"
+        },
+        {
+          "platform": "vk",
+          "handle": "club242816005"
+        }
+      ]
+    },
+    {
+      "name": "himia_group",
+      "accounts": [
+        {
+          "platform": "instagram",
+          "handle": "himia923"
+        },
+        {
+          "platform": "tiktok",
+          "handle": "himika326"
+        },
+        {
+          "platform": "youtube",
+          "handle": "@himia_group"
+        },
+        {
+          "platform": "instagram",
+          "handle": "himia_group"
+        }
+      ]
+    },
+    {
+      "name": "zh__himiya",
+      "accounts": [
+        {
+          "platform": "instagram",
+          "handle": "zh__himiya"
+        },
+        {
+          "platform": "tiktok",
+          "handle": "zh__himiya"
+        },
+        {
+          "platform": "youtube",
+          "handle": "@zh_himiya"
+        },
+        {
+          "platform": "vk",
+          "handle": "club242909369"
+        }
+      ]
+    },
+    {
+      "name": "4istodoma3333",
+      "note": "на Clean Formula с 26.11",
+      "accounts": [
+        {
+          "platform": "tiktok",
+          "handle": "4istodoma3333",
+          "start": "2026-11-26"
+        },
+        {
+          "platform": "instagram",
+          "handle": "4istodoma3333",
+          "start": "2026-11-26"
+        },
+        {
+          "platform": "youtube",
+          "handle": "@4istodoma3333",
+          "start": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "name": "uborka0202",
+      "note": "на Clean Formula с 29.11",
+      "accounts": [
+        {
+          "platform": "instagram",
+          "handle": "uborkaa099",
+          "start": "2026-11-29"
+        },
+        {
+          "platform": "youtube",
+          "handle": "@usergaldisd",
+          "start": "2026-11-29"
+        },
+        {
+          "platform": "tiktok",
+          "handle": "uborka0202",
+          "start": "2026-11-29"
+        },
+        {
+          "platform": "instagram",
+          "handle": "uborkadoma0999",
+          "start": "2026-11-29"
+        }
+      ]
+    },
+    {
+      "name": "clean.home010",
+      "note": "на Clean Formula с 01.12",
+      "accounts": [
+        {
+          "platform": "tiktok",
+          "handle": "clean.home010",
+          "start": "2026-12-01"
+        },
+        {
+          "platform": "instagram",
+          "handle": "clean.home010",
+          "start": "2026-12-01"
+        },
+        {
+          "platform": "youtube",
+          "handle": "@Clean.home010",
+          "start": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "name": "mycleancorner",
+      "note": "Clean Formula до 22.11, дальше другой бренд",
+      "accounts": [
+        {
+          "platform": "instagram",
+          "handle": "iguana.2819995",
+          "end": "2026-11-22"
+        },
+        {
+          "platform": "tiktok",
+          "handle": "mycleancorner2",
+          "end": "2026-11-22"
+        },
+        {
+          "platform": "youtube",
+          "handle": "UCNHEPHHafJRcARFAC4MQVDA",
+          "end": "2026-11-22"
+        },
+        {
+          "platform": "instagram",
+          "handle": "mycleancorner",
+          "end": "2026-11-22"
+        }
+      ]
+    },
+    {
+      "name": "himia",
+      "note": "Clean Formula до 17.11, дальше другой бренд",
+      "accounts": [
+        {
+          "platform": "instagram",
+          "handle": "himia386",
+          "end": "2026-11-17"
+        },
+        {
+          "platform": "tiktok",
+          "handle": "himia56",
+          "end": "2026-11-17"
+        },
+        {
+          "platform": "vk",
+          "handle": "id1112289334",
+          "end": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "name": "zereclean",
+      "note": "Clean Formula до 20.11 (VK до 21.11), дальше другой бренд",
+      "accounts": [
+        {
+          "platform": "youtube",
+          "handle": "@cleanformulali",
+          "end": "2026-11-20"
+        },
+        {
+          "platform": "instagram",
+          "handle": "zereclean",
+          "end": "2026-11-20"
+        },
+        {
+          "platform": "instagram",
+          "handle": "clean_life088",
+          "end": "2026-11-20"
+        },
+        {
+          "platform": "vk",
+          "handle": "club237689452",
+          "end": "2026-11-21"
+        },
+        {
+          "platform": "tiktok",
+          "handle": "zerecleanhouse",
+          "end": "2026-11-20"
+        }
+      ]
+    }
+  ]
+}
