@@ -1,6 +1,7 @@
 {
   "brand": "Clean Formula",
   "startDate": "2026-11-01",
+  "ozonClientId": "5455394",
   "dailyWindowDays": 14,
   "fullRefreshDays": 7,
   "socialEveryDays": 2,
