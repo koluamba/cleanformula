@@ -505,6 +505,7 @@ def collect_wb_subs(raw):
             if "Jam" in s or "Джем" in s or "subscription" in s.lower():
                 raw["subsAccess"] = "jam"
                 fail("WB подменные", "нужна подписка «Джем» в кабинете WB — без неё WB не отдаёт статистику по подменным артикулам")
+                DEBUG.append({"subsRaw": s[:300]})
             else:
                 fail("WB подменные", s)
             break
