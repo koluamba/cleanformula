@@ -204,7 +204,7 @@ def collect_vk(acc):
     author = (f"https://vk.com/clips{m.group(2)}" if m.group(1) == "id" else f"https://vk.com/clips-{m.group(2)}") \
         if m else f"https://vk.com/{h}"
     items = apify("automation-lab~vk-clips-scraper",
-                  {"mode": "author", "authors": [author], "maxItems": 200 if FULL else 60})
+                  {"mode": "author", "authors": [author], "maxItems": 200 if FULL else 30})
     out = []
     for x in items:
         url = x.get("clipUrl") or x.get("url") or ""
@@ -728,6 +728,10 @@ def main():
         last = max(done.get(key, ""), last_snap.get(key, ""))
         if not sched and acc["platform"] != "youtube" and last and (SNAP - dt.date.fromisoformat(last)).days < SOCIAL_EVERY:
             DEBUG.append({"account": name, "skip": f"уже собран за {last} — повторно не трачу лимит Apify"})
+            continue
+        if acc["end"] and acc["platform"] != "youtube":
+            # аккаунт ушёл на другой бренд: ролики заморожены на последнем замере, Apify не тратим
+            DEBUG.append({"account": name, "skip": "аккаунт ушёл на другой бренд — ролики заморожены"})
             continue
         if acc["end"] and since_of(acc) >= acc["end"]:
             DEBUG.append({"account": name, "skip": "аккаунт уже не наш, старые ролики обновятся при полном прогоне"})
