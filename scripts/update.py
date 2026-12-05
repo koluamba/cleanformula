@@ -714,9 +714,20 @@ def main():
         "| соцсети:", "да" if social_due else "нет (раз в %d дн.)" % SOCIAL_EVERY)
 
     ok_all, social_ok, social_got = True, True, 0
+    done = raw.setdefault("accDone", {})       # аккаунт → дата замера, за которую он уже собран
+    last_snap = {}                              # аккаунт → последний день, за который есть замер
+    for v in vids.values():
+        k_ = f"{v.get('platform')}:{str(v.get('account', '')).lower()}"
+        if v.get("snap"):
+            last_snap[k_] = max(last_snap.get(k_, ""), max(v["snap"]))
     for acc in ACCOUNTS:
         name = f"{acc['platform']} {acc['handle']}"
         if acc["platform"] != "youtube" and not social_due:
+            continue
+        key = f"{acc['platform']}:{acc['handle'].lower()}"
+        last = max(done.get(key, ""), last_snap.get(key, ""))
+        if acc["platform"] != "youtube" and last and (SNAP - dt.date.fromisoformat(last)).days < SOCIAL_EVERY:
+            DEBUG.append({"account": name, "skip": f"уже собран за {last} — повторно не трачу лимит Apify"})
             continue
         if acc["end"] and since_of(acc) >= acc["end"]:
             DEBUG.append({"account": name, "skip": "аккаунт уже не наш, старые ролики обновятся при полном прогоне"})
@@ -729,6 +740,7 @@ def main():
             ok_all = social_ok = False
             continue
         DEBUG.append({"account": name, "videos": len(got), "since": str(since_of(acc))})
+        done[key] = str(SNAP)
         log(f"{name}: {len(got)} роликов с {since_of(acc)}")
         if acc["platform"] != "youtube":
             social_got += len(got)
