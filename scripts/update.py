@@ -726,7 +726,7 @@ def main():
             continue
         key = f"{acc['platform']}:{acc['handle'].lower()}"
         last = max(done.get(key, ""), last_snap.get(key, ""))
-        if acc["platform"] != "youtube" and last and (SNAP - dt.date.fromisoformat(last)).days < SOCIAL_EVERY:
+        if not sched and acc["platform"] != "youtube" and last and (SNAP - dt.date.fromisoformat(last)).days < SOCIAL_EVERY:
             DEBUG.append({"account": name, "skip": f"уже собран за {last} — повторно не трачу лимит Apify"})
             continue
         if acc["end"] and since_of(acc) >= acc["end"]:
